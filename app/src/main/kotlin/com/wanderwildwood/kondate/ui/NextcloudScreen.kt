@@ -88,7 +88,7 @@ fun NextcloudScreen(cloud: Cloud, onBack: () -> Unit) {
                 homeAvailable = false
                 return@launch
             }
-            if (!LoginFlow.plainHttpAllowed(held.server)) {
+            if (!LoginFlow.httpsAddress(held.server)) {
                 problem = R.string.cloud_needs_https
                 return@launch
             }
@@ -186,7 +186,7 @@ fun NextcloudScreen(cloud: Cloud, onBack: () -> Unit) {
                 item(key = "sign_in") {
                     WideButton(stringResource(R.string.cloud_sign_in), filled = true) {
                         if (server.isBlank()) return@WideButton
-                        if (!LoginFlow.plainHttpAllowed(LoginFlow.normalise(server))) {
+                        if (!LoginFlow.httpsAddress(LoginFlow.normalise(server))) {
                             problem = R.string.cloud_needs_https
                             return@WideButton
                         }
