@@ -17,7 +17,7 @@ okhttp = "4.12.0"
 
 junit = "4.13.2"
 # The real org.json for the unit tests: Android's is a stub off the phone.
-org-json = "20240303"
+org-json = "20260719"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
