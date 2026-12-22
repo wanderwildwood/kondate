@@ -45,6 +45,8 @@ class Cloud private constructor(context: Context) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val lock = Mutex()
     private var pending: Job? = null
+    /** Whether [pending] is still waiting out its few seconds. */
+    @Volatile private var waiting = false
     private var lastTry = 0L
 
     /**
@@ -153,6 +155,7 @@ class Cloud private constructor(context: Context) {
     fun syncNow() {
         if (_account.value == null) return
         pending?.cancel()
+        waiting = false
         scope.launch { sync() }
     }
 
@@ -167,11 +170,18 @@ class Cloud private constructor(context: Context) {
         return _state.value
     }
 
+    /** The app is being left: a change still waiting to be sent goes now, while the phone lets it. */
+    fun onLeave() {
+        if (waiting) syncNow()
+    }
+
     private fun syncSoon() {
         if (_account.value == null) return
         pending?.cancel()
+        waiting = true
         pending = scope.launch {
             delay(5_000)
+            waiting = false
             sync()
         }
     }

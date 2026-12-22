@@ -60,6 +60,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
+        if (!isChangingConfigurations) Cloud.get(this).onLeave()
         stopObservingHome()
         stopObservingHome = {}
         super.onStop()
