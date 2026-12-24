@@ -11,7 +11,9 @@ only: an address that starts with http is tried as https, and if the site does n
 way the app says so and nothing is sent in plain text.
 
 Recipe text you paste, or share to Recipes from the browser, is read on the phone to make a draft
-and is never sent anywhere.
+and is never sent anywhere. The clipboard is looked at only when you press Paste recipe text, and
+what is marked there as private, such as a password, is left alone. If what you copied is a web
+address, that page is read, as above.
 
 The other is Nextcloud, and only once you have signed in to one in Settings: then your recipes are
 synced with your own Nextcloud, in the folder Nextcloud Cookbook uses, and go nowhere else. The

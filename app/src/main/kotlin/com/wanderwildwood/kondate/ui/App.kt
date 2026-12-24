@@ -64,13 +64,18 @@ fun RecipesApp(incoming: Incoming?, onTaken: () -> Unit) {
     fun back() { if (stack.size > 1) move(stack.dropLast(1)) }
     fun replace(s: Screen) { move(stack.dropLast(1) + s) }
 
+    /** The page at [url] read, or its recipe when it is here already. */
+    fun placeFor(url: String): Screen {
+        val known = store.byUrl(url) ?: return Screen.Reading(url)
+        FootNotice.say(context, context.getString(R.string.already_saved))
+        return Screen.Recipe(known.id)
+    }
+    fun draftOf(text: String) = Screen.Edit(null, draftFromText("", text), R.string.paste_draft_note)
+
     LaunchedEffect(incoming) {
         val i = incoming ?: return@LaunchedEffect
         val next = when (i) {
-            is Incoming.Link -> store.byUrl(i.url)?.let { known ->
-                FootNotice.say(context, context.getString(R.string.already_saved))
-                Screen.Recipe(known.id)
-            } ?: Screen.Reading(i.url)
+            is Incoming.Link -> placeFor(i.url)
             // Shared words (not just a link): sorted into a draft, on the phone.
             is Incoming.Text -> Screen.Edit(null, draftFromText(i.subject, i.text), R.string.paste_draft_note)
         }
@@ -89,16 +94,15 @@ fun RecipesApp(incoming: Incoming?, onTaken: () -> Unit) {
             store = store,
             onOpen = { go(Screen.Recipe(it)) },
             onNew = { go(Screen.Edit(null)) },
-            onPaste = { go(Screen.Paste) },
-            onLink = { url ->
-                val known = store.byUrl(url)
-                if (known != null) {
-                    FootNotice.say(context, context.getString(R.string.already_saved))
-                    go(Screen.Recipe(known.id))
-                } else {
-                    go(Screen.Reading(url))
+            // What was copied goes straight to its draft, or its page; the box opens when there is neither.
+            onPaste = {
+                when (val c = Copied.from(context)) {
+                    is Copied.Link -> go(placeFor(c.url))
+                    is Copied.Recipe -> go(draftOf(c.text))
+                    else -> go(Screen.Paste)
                 }
             },
+            onLink = { url -> go(placeFor(url)) },
             onSettings = { go(Screen.Settings) },
             onPull = if (account != null) ({ cloud.syncAndWait() }) else null,
         )
@@ -123,11 +127,15 @@ fun RecipesApp(incoming: Incoming?, onTaken: () -> Unit) {
             url = s.url,
             onSaved = { replace(Screen.Recipe(it)) },
             onTypeIn = { draft, note -> replace(Screen.Edit(null, draft, note)) },
-            onPaste = { replace(Screen.Paste) },
+            // Here the page has just refused, so an address still on the clipboard is not read again.
+            onPaste = {
+                val c = Copied.from(context)
+                replace(if (c is Copied.Recipe) draftOf(c.text) else Screen.Paste)
+            },
             onBack = ::back,
         )
         Screen.Paste -> PasteScreen(
-            onDraft = { text -> replace(Screen.Edit(null, draftFromText("", text), R.string.paste_draft_note)) },
+            onDraft = { text -> replace((Copied.of(text) as? Copied.Link)?.let { placeFor(it.url) } ?: draftOf(text)) },
             onBack = ::back,
         )
         Screen.Settings -> SettingsScreen(

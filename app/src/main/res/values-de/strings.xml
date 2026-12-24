@@ -32,7 +32,7 @@
     <string name="new_share_hint">Eine Seite oder der im Browser ausgewählte Rezepttext lässt sich auch hier teilen.</string>
     <string name="new_paste">Rezepttext einfügen</string>
     <string name="paste_title">Rezepttext einfügen</string>
-    <string name="paste_help">Kopiere das Rezept aus dem Browser oder einer E-Mail und füge es hier ein. Die erste Zeile wird der Name; „Ingredients“ und „Method“ (oder „Instructions“, „Directions“, „Steps“) werden für dich erkannt, und alles andere kommt in die Notizen.</string>
+    <string name="paste_help">Kopiere das Rezept aus dem Browser oder einer E-Mail und füge es hier ein. Die erste Zeile wird der Name; Zutaten und Zubereitung werden an ihren Überschriften erkannt (Deutsch, Englisch, Französisch, Spanisch, Italienisch, Polnisch, Schwedisch), und alles andere kommt in die Notizen.</string>
     <string name="paste_hint">Füge das Rezept hier ein</string>
     <string name="paste_make">Entwurf erstellen</string>
     <string name="paste_empty">Noch nichts eingefügt.</string>

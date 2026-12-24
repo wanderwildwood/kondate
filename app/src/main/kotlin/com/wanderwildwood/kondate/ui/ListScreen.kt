@@ -358,7 +358,9 @@ private fun fold(s: String) = Normalizer.normalize(s.lowercase(), Normalizer.For
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PasteScreen(onDraft: (String) -> Unit, onBack: () -> Unit) {
-    var text by rememberSaveable { mutableStateOf("") }
+    val context = LocalContext.current
+    // A line or two on the clipboard is already in the box; read once, when it opens.
+    var text by rememberSaveable { mutableStateOf((Copied.from(context) as? Copied.Words)?.text.orEmpty()) }
     var empty by remember { mutableStateOf(false) }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
