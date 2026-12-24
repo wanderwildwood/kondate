@@ -33,7 +33,7 @@
     <string name="new_share_hint">A page, or the recipe’s text selected in the browser, can also be shared here.</string>
     <string name="new_paste">Paste recipe text</string>
     <string name="paste_title">Paste recipe text</string>
-    <string name="paste_help">Copy the recipe from the browser or an email, and paste it here. The first line becomes the name; the ingredients and the method are sorted out for you by their headings, in English, German, French, Spanish, Italian, Polish or Swedish, and anything else goes into the notes.</string>
+    <string name="paste_help">Copy a recipe and paste it here. Its headings sort the ingredients and the method; the rest goes into the notes.</string>
     <string name="paste_hint">Paste the recipe here</string>
     <string name="paste_make">Make a draft</string>
     <string name="paste_empty">Nothing pasted yet.</string>
