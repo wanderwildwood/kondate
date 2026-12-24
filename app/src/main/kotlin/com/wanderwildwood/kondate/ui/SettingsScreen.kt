@@ -71,7 +71,7 @@ fun SettingsScreen(store: Store, onBack: () -> Unit, onAbout: () -> Unit, onOpen
     ) { padding ->
         PagedColumn(modifier = Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(horizontal = 20.dp)) {
             item { Spacer(Modifier.height(8.dp)) }
-            item(key = "dark") {
+            if (DarkMode.ownSwitch(context)) item(key = "dark") {
                 SwitchRow(stringResource(R.string.settings_dark), DarkMode.on) {
                     DarkMode.set(context, it)
                 }
