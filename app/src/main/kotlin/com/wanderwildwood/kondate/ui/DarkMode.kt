@@ -167,8 +167,14 @@ object DarkMode {
      * the switch was left at is kept, and does not count there ([decide]). MuditaOS has no dark
      * setting a person can reach, so the switch stays, as on any other phone.
      */
-    fun ownSwitch(context: Context): Boolean =
-        !context.packageManager.hasSystemFeature("org.lineageos.android")
+    fun ownSwitch(context: Context): Boolean = !phoneDecides(context)
+
+    /**
+     * KompaktOS (LineageOS): dark mode, text size and the like are set once there, for the whole
+     * phone. An app hides its own setting for such a thing where this is true, and does not count it.
+     */
+    fun phoneDecides(context: Context): Boolean =
+        context.packageManager.hasSystemFeature("org.lineageos.android")
 
     /**
      * This app's own switch. Pressed to something else than the phone and Home say, it holds
@@ -345,7 +351,7 @@ object DarkMode {
      * Home any app can take them. A debuggable build of this app also hears Home signed with a debug key.
      * Null when there is no telling just now: Home is installed but its provider is not to be found
      * (as while Home is being updated), or its certificate cannot be read. [at] is the provider asked:
-     * Home's dark switch, or another of Home's (the Min look's, `MinLook.HOME`).
+     * Home's dark switch, or another of Home's (the Min look's, named in MinLook).
      */
     fun isHome(context: Context, at: Uri = HOME): Boolean? {
         val pm = context.packageManager
