@@ -73,4 +73,49 @@ class QuantitiesTest {
         assertNull(servingsOf("a crowd"))
         assertNull(servingsOf(""))
     }
+
+    @Test
+    fun scaledAmountsAreOnesACookCanMeasure() {
+        // Twelve pancakes made thirteen.
+        val f = 13.0 / 12
+        assertEquals("2 large eggs", Quantities.scale("2 large eggs", f))
+        assertEquals("1 tbsp sunflower or vegetable oil", Quantities.scale("1 tbsp sunflower or vegetable oil", f))
+        assertEquals("110g plain flour", Quantities.scale("100g plain flour", f))
+    }
+
+    @Test
+    fun halvingAndDoubling() {
+        assertEquals("1 1/2 eggs", Quantities.scale("3 eggs", 0.5))
+        assertEquals("6 eggs", Quantities.scale("3 eggs", 2.0))
+        assertEquals("1/3 cup sugar", Quantities.scale("2/3 cup sugar", 0.5))
+        assertEquals("1 1/3 cups sugar", Quantities.scale("2/3 cups sugar", 2.0))
+        assertEquals("65 g butter", Quantities.scale("125 g butter", 0.5))
+        assertEquals("250 ml milk", Quantities.scale("125 ml milk", 2.0))
+        assertEquals("0.75 l stock", Quantities.scale("1.5 l stock", 0.5))
+        assertEquals("1,5 kg Kartoffeln", Quantities.scale("0,75 kg Kartoffeln", 2.0))
+        assertEquals("1 EL Öl", Quantities.scale("2 EL Öl", 0.5))
+        assertEquals("1-1 1/2 cloves garlic", Quantities.scale("2-3 cloves garlic", 0.5))
+    }
+
+    @Test
+    fun smallAmountsNeverComeToNothing() {
+        assertEquals("1/8 tsp salt", Quantities.scale("1/4 tsp salt", 0.25))
+        assertEquals("1/8 tsp salt", Quantities.scale("1/8 tsp salt", 0.25))
+        assertEquals("1/2 egg", Quantities.scale("1 egg", 0.25))
+        assertEquals("0.5 g saffron", Quantities.scale("1 g saffron", 0.5))
+        assertEquals("0.1 g saffron", Quantities.scale("0.1 g saffron", 0.25))
+        assertEquals("0.05 kg flour", Quantities.scale("0.05 kg flour", 0.25))
+        // A range whose ends come to the same is said once.
+        assertEquals("1/2 onions", Quantities.scale("1-2 onions", 0.25))
+    }
+
+    @Test
+    fun notAmountsToScale() {
+        assertEquals("00 flour", Quantities.scale("00 flour", 2.0))
+        assertEquals("2% milk", Quantities.scale("2% milk", 2.0))
+        assertEquals("1-inch piece of ginger", Quantities.scale("1-inch piece of ginger", 2.0))
+        assertEquals("1.000 g Mehl", Quantities.scale("1.000 g Mehl", 2.0))
+        // Unscaled, exactly as written.
+        assertEquals("108g  plain flour", Quantities.scale("108g  plain flour", 1.0))
+    }
 }
