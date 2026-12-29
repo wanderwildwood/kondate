@@ -35,6 +35,8 @@ object Microdata {
             ingredients = ingredients,
             steps = steps,
             url = pageUrl,
+            category = one("recipeCategory"),
+            cuisine = one("recipeCuisine"),
         )
     }
 

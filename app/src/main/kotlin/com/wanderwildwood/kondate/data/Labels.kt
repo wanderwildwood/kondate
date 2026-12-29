@@ -5,8 +5,8 @@ import java.text.Normalizer
 /**
  * A recipe's labels: the words a person files it under ("Salads", "Italian"). They are kept in
  * the recipe's `keywords`, the comma-joined field schema.org and Nextcloud Cookbook both use for
- * exactly this, so they go to the Nextcloud and come back with nothing added to the file. The
- * keywords a page gave when a recipe was read from a link are labels too.
+ * exactly this, so they go to the Nextcloud and come back with nothing added to the file. A
+ * recipe read from a link starts with the page's category and cuisine as labels.
  *
  * Two spellings that differ only in case or accents are one label; the first spelling met is kept.
  */

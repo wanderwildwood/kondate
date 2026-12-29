@@ -1,5 +1,6 @@
 package com.wanderwildwood.kondate.importer
 
+import com.wanderwildwood.kondate.data.Labels
 import com.wanderwildwood.kondate.data.Recipe
 import java.io.ByteArrayOutputStream
 import java.net.HttpURLConnection
@@ -34,12 +35,18 @@ object Reader {
 
     /** What a page's HTML gives, without fetching anything: the part the tests can reach. */
     fun fromHtml(html: String, url: String): Result {
-        JsonLd.recipesInHtml(html, url).firstOrNull()?.let { return Result.Found(it.copy(url = it.url.ifEmpty { url })) }
-        Microdata.recipeInHtml(html, url)?.let { return Result.Found(it) }
+        JsonLd.recipesInHtml(html, url).firstOrNull()?.let { return Result.Found(labeled(it.copy(url = it.url.ifEmpty { url }))) }
+        Microdata.recipeInHtml(html, url)?.let { return Result.Found(labeled(it)) }
         val title = Html.title(html)
         if (isChallenge(title, html)) return Result.Failed(403)
         return Result.NoRecipe(title)
     }
+
+    /**
+     * A page's recipe with the labels it starts with: its category and cuisine, each once. A
+     * page's keywords are mostly search phrases and names, so they are not taken.
+     */
+    private fun labeled(r: Recipe): Recipe = r.copy(keywords = Labels.join(Labels.parse("${r.category},${r.cuisine}")))
 
     /** Fetches [address] and reads it. Blocking: call it off the main thread. */
     fun read(address: String): Result = readFrom(address, upgradeToHttps = true)

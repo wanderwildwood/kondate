@@ -119,4 +119,12 @@ class ReaderFetchTest {
         assertEquals(Reader.Result.Failed(Reader.NEEDS_HTTPS), r)
         assertTrue(seen.isEmpty())
     }
+
+    @Test
+    fun labelsComeFromCategoryAndCuisineOnly() {
+        val html = """<script type="application/ld+json">{"@type":"Recipe","name":"Crepes","author":"Ada Whitlock",
+            "recipeCategory":["Dessert","Crêpe"],"recipeCuisine":"French, crepe, dessert","keywords":"How to make crepes, Ada Whitlock"}</script>"""
+        val r = (Reader.fromHtml(html, "https://example.com/c") as Reader.Result.Found).recipe
+        assertEquals("Dessert, Crêpe, French", r.keywords)
+    }
 }
