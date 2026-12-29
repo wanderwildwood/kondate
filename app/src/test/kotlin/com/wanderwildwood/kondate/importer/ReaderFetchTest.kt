@@ -34,7 +34,8 @@ class ReaderFetchTest {
         val lines = it.getInputStream().bufferedReader().let { r ->
             generateSequence { r.readLine() }.takeWhile { l -> l.isNotEmpty() }.toList()
         }
-        if (lines.isEmpty()) return
+        // An https greeting is random bytes, which now and then hold a line end: only http counts.
+        if (lines.isEmpty() || !lines[0].startsWith("GET /")) return
         val headers = lines.drop(1).associate { l -> l.substringBefore(':').lowercase() to l.substringAfter(':').trim() }
         val req = Request(lines[0].split(' ')[1], headers)
         seen.add(req)
