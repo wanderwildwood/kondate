@@ -1,6 +1,7 @@
 package com.wanderwildwood.kondate.sync
 
 import com.wanderwildwood.kondate.data.Durations
+import com.wanderwildwood.kondate.data.Plain
 import com.wanderwildwood.kondate.data.Recipe
 import com.wanderwildwood.kondate.data.Step
 import com.wanderwildwood.kondate.data.servingsOf
@@ -52,7 +53,8 @@ object Cookbook {
         } else {
             o.remove(YIELD_TEXT)
         }
-        o.put("recipeIngredient", JSONArray(r.ingredients))
+        // A part's name among the ingredients is written "## name" too, which Cookbook shows as a heading.
+        o.put("recipeIngredient", JSONArray(r.ingredients.map { line -> Plain.partName(line)?.takeIf { it.isNotEmpty() }?.let { "$PART$it" } ?: line }))
         o.put("recipeInstructions", JSONArray(instructionLines(r.steps)))
         if (!o.has("tool")) o.put("tool", JSONArray())
         if (r.notes.isNotBlank()) o.put("notes", r.notes) else o.remove("notes")
@@ -102,6 +104,7 @@ object Cookbook {
             cookTime = timeOf(o, "cookTime", read.cookTime),
             totalTime = timeOf(o, "totalTime", read.totalTime),
             steps = parts(read.steps),
+            ingredients = read.ingredients.map { line -> PART_LINE.matchEntire(line)?.let { "# " + it.groupValues[1].trim() } ?: line },
             keywords = read.keywords.split(',').map { it.trim() }.filter { it.isNotEmpty() }.joinToString(", "),
         )
     }

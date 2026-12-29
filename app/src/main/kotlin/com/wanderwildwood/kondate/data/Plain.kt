@@ -6,6 +6,18 @@ package com.wanderwildwood.kondate.data
  */
 object Plain {
 
+    /**
+     * The name in a line that names a part of a list, as "# For the sauce" does; "" for a # alone,
+     * which ends a part; null for any other line ("#5 flour" is an ingredient).
+     */
+    fun partName(line: String): String? {
+        val t = line.trim()
+        if (t.isNotEmpty() && t.all { it == '#' }) return ""
+        return PART.matchEntire(t)?.groupValues?.get(1)?.trim()
+    }
+
+    private val PART = Regex("""^#+(?:\s+|(?=[^\s\d#]))(.+)$""")
+
     /** The ingredients still to get, as a Markdown checklist, which is what Notes ticks off. */
     fun shoppingList(lines: List<String>): String = lines.joinToString("\n", postfix = "\n") { "- [ ] $it" }
 
@@ -23,7 +35,11 @@ object Plain {
         if (yieldLine.isNotEmpty()) out.append(yieldLine).append('\n')
         if (r.ingredients.isNotEmpty()) {
             out.append('\n').append(ingredientsHeading).append('\n')
-            r.ingredients.forEach { out.append("• ").append(Quantities.scale(it, factor)).append('\n') }
+            r.ingredients.forEach {
+                val part = partName(it)
+                if (part == null) out.append("• ").append(Quantities.scale(it, factor)).append('\n')
+                else if (part.isNotEmpty()) out.append(part).append('\n')
+            }
         }
         if (r.steps.isNotEmpty()) {
             out.append('\n').append(methodHeading).append('\n')

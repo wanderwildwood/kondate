@@ -1,6 +1,7 @@
 package com.wanderwildwood.kondate.data
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class PlainTest {
@@ -34,5 +35,16 @@ class PlainTest {
             "Rice\nServes 4\n\nIngredients\n• 2 cup rice\n• 4 cups water\n\nMethod\n1. Rinse.\nCooking\n2. Simmer for 12 minutes.\n\nhttps://rice.example/\n",
             text,
         )
+    }
+
+    @Test
+    fun partsAmongTheIngredients() {
+        assertEquals("For the sauce", Plain.partName("# For the sauce"))
+        assertEquals("Sauce", Plain.partName("## Sauce"))
+        assertEquals("", Plain.partName("#"))
+        assertNull(Plain.partName("#5 flour"))
+        assertNull(Plain.partName("2 eggs"))
+        val r = Recipe(id = "x", name = "Pasta", ingredients = listOf("# For the sauce", "1 onion"))
+        assertEquals("Pasta\n\nIngredients\nFor the sauce\n• 2 onion\n", Plain.recipe(r, 2.0, "", "Ingredients", "Method", "Notes"))
     }
 }

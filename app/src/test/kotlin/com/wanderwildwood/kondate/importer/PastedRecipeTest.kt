@@ -188,4 +188,23 @@ class PastedRecipeTest {
         val r = PastedRecipe.parse("Grandma's way\nMix it all and bake until it smells right.\nServe warm.")
         assertEquals("Mix it all and bake until it smells right.\nServe warm.", r.notes)
     }
+
+    @Test
+    fun ingredientGroupsKeepTheirNames() {
+        val r = PastedRecipe.parse(
+            "Pasta\nIngredients for the pasta\n200 g flour\nIngredients for the sauce:\n1 onion\nFor the topping:\n20 g cheese\n" +
+                "To serve\nbasil\n## Extras\nsalt, to taste\nMethod\nCook.",
+        )
+        assertEquals(
+            listOf("# For the pasta", "200 g flour", "# For the sauce", "1 onion", "# For the topping", "20 g cheese", "# To serve", "basil", "# Extras", "salt, to taste"),
+            r.ingredients,
+        )
+    }
+
+    @Test
+    fun totalIsTheSumOfPrepAndCookWhenNotGiven() {
+        assertEquals("PT1H5M", PastedRecipe.parse("Soup\nPrep: 20 minutes\nCook: 45 minutes").totalTime)
+        assertEquals("", PastedRecipe.parse("Soup\nPrep: 20 minutes").totalTime)
+        assertEquals("", PastedRecipe.parse("Soup\nPrep: overnight\nCook: 45 minutes").totalTime)
+    }
 }

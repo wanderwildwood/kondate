@@ -1,6 +1,7 @@
 package com.wanderwildwood.kondate.importer
 
 import com.wanderwildwood.kondate.data.Durations
+import com.wanderwildwood.kondate.data.Plain
 import com.wanderwildwood.kondate.data.Recipe
 import com.wanderwildwood.kondate.data.Step
 import com.wanderwildwood.kondate.importer.RecipeWords.Kind
@@ -55,6 +56,8 @@ object PastedRecipe {
                 when (RecipeWords.partOf(heading)) {
                     Part.INGREDIENTS -> {
                         mode = Mode.INGREDIENTS
+                        // "Ingredients for the sauce" opens a part of the list, and names it.
+                        RecipeWords.groupInHeading(heading)?.let { ingredients += "# $it" }
                         if (yield.isEmpty()) yield = RecipeWords.yieldInHeading(heading)?.let(::yieldText).orEmpty()
                         continue
                     }
@@ -83,7 +86,7 @@ object PastedRecipe {
             val bare = line.replace(BULLET, "").trim()
             if (bare.isEmpty()) continue
             when (mode) {
-                Mode.INGREDIENTS -> ingredients += bare
+                Mode.INGREDIENTS -> ingredients += partIn(bare)?.let { "# $it" } ?: bare
                 Mode.STEPS -> {
                     if (NUMBER_ONLY.matches(bare)) continue
                     steps += Step(bare.replace(NUMBERING, "").trim())
@@ -96,6 +99,12 @@ object PastedRecipe {
                 }
             }
         }
+        // A total the text did not give is the sum, when it gave both parts as times.
+        if (total.isEmpty()) {
+            val p = Durations.isoSeconds(prep)
+            val c = Durations.isoSeconds(cook)
+            if (p != null && c != null) total = Durations.isoOfMinutes((p + c) / 60)
+        }
         return Recipe(
             id = "",
             name = name,
@@ -107,6 +116,17 @@ object PastedRecipe {
             steps = steps,
             notes = notes.joinToString("\n"),
         )
+    }
+
+    /**
+     * The part a line among the ingredients names: "# Sauce", a short line ending in a colon
+     * ("For the sauce:"), or a "For the sauce" with no colon. Null for an ingredient.
+     */
+    private fun partIn(line: String): String? {
+        if (line.startsWith("#")) return Plain.partName(line)?.trimEnd(':', ' ', '#')?.takeIf { it.isNotEmpty() }
+        if (line.length > 50 || QUANTITY_FIRST.containsMatchIn(line)) return null
+        if (line.endsWith(":")) return line.trimEnd(':', ' ').takeIf { it.isNotEmpty() }
+        return line.takeIf { RecipeWords.isForPart(it) }
     }
 
     /** A line that is only a heading, bare: "Ingredients:", "## Method", "INSTRUCTIONS". */

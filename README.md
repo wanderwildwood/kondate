@@ -26,12 +26,13 @@ on any device with Android 11 or later, Supernote's tablets among them.
   read as a page. Or select the text and Share → Recipes. The first line becomes the
   name; lines under Ingredients, and under Instructions, Directions, Method, Steps or
   Preparation, are sorted into the form, Serves/Yield and Prep/Cook/Total fill their boxes, and
-  anything else goes into the notes. The headings are also known in German, French, Spanish,
+  anything else goes into the notes. A group of ingredients ("For the sauce:") keeps its
+  heading. The headings are also known in German, French, Spanish,
   Italian, Polish and Swedish. You check the draft in the recipe form before saving.
   A shared link alone still goes to the page reader. Nothing leaves the phone.
 - **Typed in by hand**, as on a card: a name, how many it serves, the times in minutes, the
   ingredients one to a line, the method one step to a line. A line starting with `#` names a
-  part of the method, such as `# For the sauce`.
+  part of the ingredients or the method, such as `# For the sauce`.
 - **Ingredients to tick off** as they go in the bowl. The ticks stay until they are cleared, so
   a recipe left halfway is still halfway when it is opened again.
 - **Add to shopping list** sends the ingredients not yet ticked to
@@ -40,7 +41,8 @@ on any device with Android 11 or later, Supernote's tablets among them.
 - **More or fewer servings.** The − and + beside "Serves 4" change every amount at the head of an
   ingredient line: 2 cups becomes 3, 1 1/2 tsp becomes 2 1/4, 400g becomes 600g. A line with no
   amount at its head ("salt to taste") is left as it is, and so is a size in the middle of a line
-  ("1 tin (400 g)"). A recipe that does not say how many it serves scales by ×1/2, ×2 and so on.
+  ("1 tin (400 g)"). Scaled amounts are rounded: things counted to halves, spoons and cups to
+  quarters and thirds, grams and milliliters to easy steps. A recipe that does not say how many it serves scales by ×1/2, ×2 and so on.
 - **Cook mode**: the method one step to a screen, in large type. Swipe sideways or press near
   either edge for the next step or the one before. The screen stays on while cook mode is open,
   and only then. Where a step names a time ("simmer for 25–30 minutes"), a button starts a timer
@@ -109,7 +111,8 @@ them, so all three survive an edit there. Whatever Cookbook adds that this app d
   sign in to it.
 - Times are found in English words ("10 minutes", "an hour and a half"). A recipe in another
   language reads and scales, but its steps offer no timer buttons.
-- Scaling is arithmetic, not cooking: three eggs for half the servings comes out as 1 1/2.
+- Scaling is arithmetic, not cooking: three eggs for half the servings comes out as 1 1/2, and
+  rounded amounts are near, not exact.
 
 ## Privacy
 

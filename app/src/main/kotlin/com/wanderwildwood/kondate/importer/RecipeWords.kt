@@ -74,8 +74,36 @@ internal object RecipeWords {
         return heading.substring(rest.range).trim().takeIf { r -> r.any { it.isDigit() } }
     }
 
+    private val PREPOSITION = Regex("""\s(?:for|fur|pour|para|per|na|dla|till)\b""")
+
+    /**
+     * "For the sauce" out of the heading "Ingredients for the sauce"; null when the heading names
+     * no part, only the ingredients or how many they feed.
+     */
+    fun groupInHeading(heading: String): String? {
+        val h = plain(heading)
+        val rest = INGREDIENTS.matchEntire(h)?.groups?.get(1)?.value ?: return null
+        if (rest.isBlank() || rest.any { it.isDigit() } || PEOPLE_WORD.containsMatchIn(rest)) return null
+        val from = PREPOSITION.find(h)?.range?.first ?: return null
+        return heading.substring(from).trim().replaceFirstChar { it.uppercase() }
+    }
+
+    // A part named without a colon: "For the sauce", "Für den Teig", "Na ciasto", "Till såsen".
+    private val FOR_PART = Regex(
+        """^(?:(?:for|to make) the\s.+|to (?:serve|garnish|finish|decorate)|fur (?:den|die|das)\s.+|zum (?:servieren|garnieren)|""" +
+            """pour (?:la|le|les|l')\s?.+|para (?:la|el|los|las)\s.+|per (?:il|la|le|i|lo|gli|l')\s?.+|""" +
+            """(?:na|do) (?:ciasto|farsz|sos|sosu|nadzienie|krem|polewe|marynate|podania|dekoracji)|""" +
+            """till (?:servering(?:en)?|garnering|sasen|fyllningen|degen|smeten))$""",
+    )
+
+    /** Whether a line with no amount and no colon names a part of the ingredients. */
+    fun isForPart(line: String): Boolean =
+        line.length <= 40 && line.none { it.isDigit() || it == ',' } && FOR_PART.matches(plain(line))
+
     private const val PEOPLE = "servings?|personen|portionen|portion|personnes?|parts?|portions|personas?|raciones|porciones|comensales|" +
         "person[ae]|porzioni|osob|osoby|porcj[aei]|portioner|personer"
+    private val PEOPLE_WORD by lazy { Regex("""\b(?:$PEOPLE|people)\b""") }
+
     private val WHOLE_YIELD = Regex("""^(?:(?:for|fur|pour|para|per|dla|till)\s+)?(\d+(?:\s*[-–]\s*\d+)?\s+(?:$PEOPLE))$""")
 
     /** A line that only says how many it feeds: "Pour 4 personnes", "4 Portionen". */

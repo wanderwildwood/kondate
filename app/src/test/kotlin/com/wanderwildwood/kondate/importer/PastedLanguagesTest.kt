@@ -95,4 +95,18 @@ class PastedLanguagesTest {
         val s = "Für Ärtsoppa, składniki – Étape ½ ’"
         assertEquals(s.length, RecipeWords.plain(s).length)
     }
+
+    @Test
+    fun ingredientGroupsInOtherLanguages() {
+        fun list(text: String) = PastedRecipe.parse(text).ingredients
+        assertEquals(
+            listOf("# Für den Teig", "200 g Mehl", "# Für die Füllung", "2 Äpfel", "# Guss", "Zucker"),
+            list("Kuchen\nZutaten für den Teig\n200 g Mehl\nZutaten für die Füllung\n2 Äpfel\nGuss:\nZucker"),
+        )
+        assertEquals(listOf("# Pour la sauce", "sel"), list("Plat\nIngrédients\nPour la sauce :\nsel"))
+        assertEquals(listOf("# Para la salsa", "sal"), list("Plato\nIngredientes\nPara la salsa\nsal"))
+        assertEquals(listOf("# Per il ripieno", "sale"), list("Piatto\nIngredienti\nPer il ripieno\nsale"))
+        assertEquals(listOf("# Na ciasto", "sól"), list("Ciasto\nSkładniki\nNa ciasto\nsól"))
+        assertEquals(listOf("# Till såsen", "salt"), list("Rätt\nIngredienser\nTill såsen\nsalt"))
+    }
 }

@@ -61,6 +61,25 @@ fun RecipeScreen(store: Store, id: String, onBack: () -> Unit, onEdit: () -> Uni
     val context = LocalContext.current
     val all by store.all.collectAsStateWithLifecycle()
     val recipe = all.firstOrNull { it.id == id }
+    var more by remember { mutableStateOf(false) }
+    // Here rather than in the dialog: should the system stop the app while the file screen is up,
+    // the page comes back and the dialog does not, and the answer still has to be heard.
+    val scope = rememberCoroutineScope()
+    val save = rememberLauncherForActivityResult(FilesCreateDocument("application/json")) { uri ->
+        val kept = store.get(id)
+        if (uri == null || kept == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val ok = withContext(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openOutputStream(uri, "wt")?.use { out ->
+                        out.write(recipesDocument(listOf(kept)).toString(1).toByteArray())
+                    } != null
+                }.getOrDefault(false)
+            }
+            Elsewhere.say(context, if (ok) R.string.saved_to_file else R.string.save_failed)
+            more = false
+        }
+    }
     if (recipe == null) {
         // Deleted, or never there: nothing to show.
         LaunchedEffect(Unit) { onBack() }
@@ -74,7 +93,6 @@ fun RecipeScreen(store: Store, id: String, onBack: () -> Unit, onEdit: () -> Uni
     val factor = if (base != null && base > 0) servings.toDouble() / base else FACTORS[factorAt]
     // Read again when a sync brings other ingredients (the store forgets the ticks then too).
     var ticked by remember(id, recipe.ingredients) { mutableStateOf(store.ticked(id)) }
-    var more by remember { mutableStateOf(false) }
 
     fun tick(i: Int) {
         ticked = if (i in ticked) ticked - i else ticked + i
@@ -136,14 +154,21 @@ fun RecipeScreen(store: Store, id: String, onBack: () -> Unit, onEdit: () -> Uni
             if (recipe.ingredients.isNotEmpty()) {
                 item(key = "ingredients") { Heading(stringResource(R.string.ingredients)) }
                 recipe.ingredients.forEachIndexed { i, line ->
-                    item(key = "i$i") {
-                        Ingredient(Quantities.scale(line, factor), i in ticked) { tick(i) }
+                    val part = Plain.partName(line)
+                    if (part == null) {
+                        item(key = "i$i") {
+                            Ingredient(Quantities.scale(line, factor), i in ticked) { tick(i) }
+                        }
+                    } else if (part.isNotEmpty()) {
+                        item(key = "i$i") {
+                            TextMMD(text = part, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 10.dp))
+                        }
                     }
                 }
                 item(key = "shopping") {
                     Column(Modifier.padding(top = 8.dp)) {
                         WideButton(stringResource(R.string.add_to_shopping)) {
-                            val left = recipe.ingredients.indices.filter { it !in ticked }.map { Quantities.scale(recipe.ingredients[it], factor) }
+                            val left = recipe.ingredients.indices.filter { it !in ticked && Plain.partName(recipe.ingredients[it]) == null }.map { Quantities.scale(recipe.ingredients[it], factor) }
                             if (left.isEmpty()) {
                                 Elsewhere.say(context, R.string.shopping_nothing_left)
                             } else {
@@ -199,7 +224,7 @@ fun RecipeScreen(store: Store, id: String, onBack: () -> Unit, onEdit: () -> Uni
         }
     }
 
-    if (more) MoreDialog(store, recipe, factor, onDismiss = { more = false }, onDeleted = {
+    if (more) MoreDialog(store, recipe, factor, onSaveFile = { save.launch(fileName(recipe.name) + ".json") }, onDismiss = { more = false }, onDeleted = {
         more = false
         onBack()
     })
@@ -257,23 +282,8 @@ private fun MethodStep(number: Int?, text: String, textModifier: Modifier = Modi
  * delete asks in its own face, and stays armed until the next other touch, Back or leaving.
  */
 @Composable
-private fun MoreDialog(store: Store, recipe: Recipe, factor: Double, onDismiss: () -> Unit, onDeleted: () -> Unit) {
+private fun MoreDialog(store: Store, recipe: Recipe, factor: Double, onSaveFile: () -> Unit, onDismiss: () -> Unit, onDeleted: () -> Unit) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val save = rememberLauncherForActivityResult(FilesCreateDocument("application/json")) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        scope.launch {
-            val ok = withContext(Dispatchers.IO) {
-                runCatching {
-                    context.contentResolver.openOutputStream(uri, "wt")?.use { out ->
-                        out.write(recipesDocument(listOf(recipe)).toString(1).toByteArray())
-                    } != null
-                }.getOrDefault(false)
-            }
-            Elsewhere.say(context, if (ok) R.string.saved_to_file else R.string.save_failed)
-            onDismiss()
-        }
-    }
     EInkDialog(onDismiss = onDismiss) {
         // The dialog is its own window, so its armed row needs its own scope to see a tap elsewhere.
         ArmedScope {
@@ -293,7 +303,7 @@ private fun MoreDialog(store: Store, recipe: Recipe, factor: Double, onDismiss: 
             )
             onDismiss()
         }
-        WideButton(stringResource(R.string.save_file)) { save.launch(fileName(recipe.name) + ".json") }
+        WideButton(stringResource(R.string.save_file), onClick = onSaveFile)
         WideButton(stringResource(if (arming) R.string.delete_armed else R.string.delete)) {
             if (arming) {
                 store.delete(recipe.id)
