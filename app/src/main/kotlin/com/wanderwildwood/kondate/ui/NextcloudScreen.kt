@@ -160,10 +160,11 @@ fun NextcloudScreen(cloud: Cloud, onBack: () -> Unit) {
                     if (homeAvailable) {
                         item(key = "home_use") { SettingRow(stringResource(R.string.home_account_use), null) { useHome() } }
                     }
-                    problem?.let { p -> item(key = "problem") { Note(stringResource(p)) } }
                     item(key = "out") {
                         ArmedRow(stringResource(R.string.cloud_sign_out), stringResource(R.string.cloud_sign_out_armed)) { cloud.signOut() }
                     }
+                    // Under the buttons, so a message that arrives moves none of them.
+                    problem?.let { p -> item(key = "problem") { Note(stringResource(p)) } }
                 }
             } else {
                 item(key = "explain") { Note(stringResource(R.string.cloud_explain)) }
@@ -180,8 +181,6 @@ fun NextcloudScreen(cloud: Cloud, onBack: () -> Unit) {
                     }
                     item(key = "password_note") { Note(stringResource(R.string.cloud_app_password_note)) }
                 }
-                (problem ?: browserProblem)?.let { p -> item(key = "problem") { Note(stringResource(p)) } }
-                if (starting != null || awaiting) item(key = "waiting") { Note(stringResource(R.string.cloud_waiting)) }
                 item(key = "sign_in") {
                     WideButton(stringResource(R.string.cloud_sign_in), filled = true) {
                         if (server.isBlank()) return@WideButton
@@ -226,6 +225,9 @@ fun NextcloudScreen(cloud: Cloud, onBack: () -> Unit) {
                         cloud.stopAwaitingBrowser()
                     } }
                 }
+                // Under the buttons, so a message that arrives moves none of them.
+                (problem ?: browserProblem)?.let { p -> item(key = "problem") { Note(stringResource(p)) } }
+                if (starting != null || awaiting) item(key = "waiting") { Note(stringResource(R.string.cloud_waiting)) }
             }
         }
     }
