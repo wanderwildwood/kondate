@@ -3,6 +3,7 @@ package com.wanderwildwood.kondate.ui
 import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -12,6 +13,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wanderwildwood.kondate.R
 import com.wanderwildwood.kondate.data.Recipe
@@ -54,6 +57,15 @@ fun RecipesApp(incoming: Incoming?, onTaken: () -> Unit) {
     // another starts empty. Text being typed in is kept under what opens over it, for Back to
     // find as it was; any other place starts afresh each time it is come back to, as it always has.
     val held = rememberSaveableStateHolder()
+    // The list's search, kept here so it is still open on Back from a recipe found with it.
+    var searching by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
+    fun endSearch() { searching = false; query = "" }
+    // Leaving the app from the list ends the search. Leaving from a recipe keeps it for the way back.
+    val activity = LocalActivity.current
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        if (activity?.isChangingConfigurations != true && stack.last() == Screen.List) endSearch()
+    }
 
     fun move(next: List<Screen>) {
         val stays = next.mapIndexedNotNull { at, s -> ScreenStack.key(at, s).takeIf { at == next.lastIndex || ScreenStack.typing(s) } }.toSet()
@@ -79,6 +91,7 @@ fun RecipesApp(incoming: Incoming?, onTaken: () -> Unit) {
             // Shared words (not just a link): sorted into a draft, on the phone.
             is Incoming.Text -> Screen.Edit(null, draftFromText(i.subject, i.text), R.string.paste_draft_note)
         }
+        endSearch()
         move(ScreenStack.opening(stack, next))
         // Taken last, so the same share is not handled again; taking it ends this effect.
         onTaken()
@@ -92,18 +105,23 @@ fun RecipesApp(incoming: Incoming?, onTaken: () -> Unit) {
     held.SaveableStateProvider(ScreenStack.key(stack.size - 1, top)) { when (val s = top) {
         Screen.List -> ListScreen(
             store = store,
+            searching = searching,
+            query = query,
+            onSearching = { searching = it; if (!it) query = "" },
+            onQuery = { query = it },
             onOpen = { go(Screen.Recipe(it)) },
-            onNew = { go(Screen.Edit(null)) },
+            onNew = { endSearch(); go(Screen.Edit(null)) },
             // What was copied goes straight to its draft, or its page; the box opens when there is neither.
             onPaste = {
+                endSearch()
                 when (val c = Copied.from(context)) {
                     is Copied.Link -> go(placeFor(c.url))
                     is Copied.Recipe -> go(draftOf(c.text))
                     else -> go(Screen.Paste)
                 }
             },
-            onLink = { url -> go(placeFor(url)) },
-            onSettings = { go(Screen.Settings) },
+            onLink = { url -> endSearch(); go(placeFor(url)) },
+            onSettings = { endSearch(); go(Screen.Settings) },
             onPull = if (account != null) ({ cloud.syncAndWait() }) else null,
         )
         is Screen.Recipe -> RecipeScreen(

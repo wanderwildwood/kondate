@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -20,6 +20,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -61,6 +62,10 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 @Composable
 fun ListScreen(
     store: Store,
+    searching: Boolean,
+    query: String,
+    onSearching: (Boolean) -> Unit,
+    onQuery: (String) -> Unit,
     onOpen: (String) -> Unit,
     onNew: () -> Unit,
     onPaste: () -> Unit,
@@ -95,8 +100,8 @@ fun ListScreen(
         }
     }
     val all by store.all.collectAsStateWithLifecycle()
-    var searching by rememberSaveable { mutableStateOf(false) }
-    var query by rememberSaveable { mutableStateOf("") }
+    // Set by the magnifier only: a search found still open on Back brings no keyboard with it.
+    var wantsKeyboard by remember { mutableStateOf(false) }
     var adding by remember { mutableStateOf(false) }
     var askLink by remember { mutableStateOf(false) }
     var label by rememberSaveable { mutableStateOf("") }
@@ -107,7 +112,8 @@ fun ListScreen(
     val shown = remember(all, query, searching, active) {
         Labels.filter(if (searching) matching(all, query) else all, active)
     }
-    val state = rememberLazyListState()
+    // A new one whenever the search opens, closes or changes, so what it shows starts at the top.
+    val state = remember(searching, query) { LazyListState() }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
@@ -116,8 +122,8 @@ fun ListScreen(
                 title = { TextMMD(text = stringResource(R.string.app_name)) },
                 actions = {
                     BarButton(Icons.Search, stringResource(R.string.cd_search)) {
-                        searching = !searching
-                        if (!searching) query = ""
+                        wantsKeyboard = !searching
+                        onSearching(!searching)
                     }
                     BarButton(Icons.Add, stringResource(R.string.cd_add)) { adding = true }
                     BarButton(Icons.Settings, stringResource(R.string.cd_settings), onSettings)
@@ -128,10 +134,13 @@ fun ListScreen(
         Column(Modifier.padding(padding).fillMaxSize()) {
             if (searching) {
                 val focus = remember { FocusRequester() }
-                LaunchedEffect(Unit) { focus.requestFocus() }
+                LaunchedEffect(Unit) {
+                    if (wantsKeyboard) focus.requestFocus()
+                    wantsKeyboard = false
+                }
                 TextFieldMMD(
                     value = query,
-                    onValueChange = { query = it },
+                    onValueChange = onQuery,
                     singleLine = true,
                     placeholder = { TextMMD(text = stringResource(R.string.search_hint), style = MaterialTheme.typography.labelSmall) },
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).focusRequester(focus).textActions(),
@@ -179,7 +188,7 @@ fun ListScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 24.dp),
                 )
-                else -> {
+                else -> key(searching, query) {
                     PagedColumn(
                         state = state,
                         modifier = Modifier.fillMaxSize(),
