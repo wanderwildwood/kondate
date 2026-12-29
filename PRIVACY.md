@@ -38,7 +38,7 @@ account, after checking that the app answering really is Home, by its signing ce
 It sends Home nothing.
 
 It hands something to another app only when you press for it: a shopping list to Memo (or, with
-no Memo on the phone, to the app you pick), a timer to the clock app, a recipe as text or a file
+no Memo on the phone, to the app you pick), a timer to the clock app (its length, the recipe's name and the step number), a recipe as text or a file
 to where you send it, the page a recipe came from to your browser. The About dialog's last line
 opens a web address in your browser, and only when you press it.
 

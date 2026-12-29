@@ -104,7 +104,7 @@
     <string name="field_name">Name</string>
     <string name="field_name_needed">Ein Rezept braucht einen Namen.</string>
     <string name="field_yield">Ergibt</string>
-    <string name="field_yield_hint">4 oder 12 Brötchen</string>
+    <string name="field_yield_hint">Zum Beispiel 4 oder 12 Brötchen</string>
     <string name="field_prep">Vorbereitung, in Minuten</string>
     <string name="field_cook">Kochen, in Minuten</string>
     <string name="field_ingredients">Zutaten</string>
@@ -126,6 +126,7 @@
     <!-- %1$s is a time, as "10 min" -->
     <string name="start_timer">Timer für %1$s</string>
     <!-- The timer's name in the clock app. %1$s is the recipe, %2$d the step -->
+    <string name="timer_sent">Timer für %1$s an die Uhr gesendet</string>
     <string name="timer_label">%1$s, Schritt %2$d</string>
     <string name="no_clock">Keine Uhr-App auf diesem Telefon startet Timer.</string>
 
@@ -204,9 +205,9 @@
     <string name="about_title">Recipes %1$s</string>
     <string name="about_what">Rezepte, die auf diesem Telefon bleiben. Die App geht online, um eine Rezeptseite zu lesen, die du ihr schickst — sie behält die Wörter und nicht die Bilder —, und um dich mit deiner eigenen Nextcloud abzugleichen, wenn du dich bei einer anmeldest.</string>
     <string name="about_privacy_head">Datenschutz</string>
-    <string name="about_privacy">Deine Rezepte bleiben auf diesem Telefon. Die App sammelt nichts über dich und hat keine Werbung und keine Analysen. Sie geht nur online, um eine Rezeptseite zu lesen, deren Adresse du ihr geschickt hast (eine Seite, keine Bilder oder Skripte, nur über https, und sie sagt klar, dass sie diese App ist). Rezepttext, den du hier einfügst oder teilst, verlässt das Telefon nie, und sobald du dich bei deiner eigenen Nextcloud anmeldest, nur dorthin, um deine Rezepte mit ihr abzugleichen. Das App-Passwort der Nextcloud bleibt auf dem Telefon, versiegelt mit einem Schlüssel, der es nicht verlassen kann; du kannst es auf dem Server widerrufen. Die App macht keine Sicherungen; eine Rezeptdatei, die du in den Einstellungen speicherst, geht nur dorthin, wo du sie haben willst. Wenn Home installiert ist, fragt die App es, ob der Dunkelmodus an ist, und sonst nichts. „füttere die Lamas“ öffnet eine Spendenseite (square.link) in deinem Browser, nur wenn du darauf drückst. Die App sendet nichts dorthin; wenn du spendest, wickelt Square die Zahlung auf dieser Seite ab, nicht diese App.</string>
+    <string name="about_privacy">Deine Rezepte bleiben auf diesem Telefon. Die App sammelt nichts über dich und hat keine Werbung und keine Analysen. Sie geht nur online, um eine Rezeptseite zu lesen, deren Adresse du ihr geschickt hast (eine Seite, keine Bilder oder Skripte, nur über https, und sie sagt klar, dass sie diese App ist). Rezepttext, den du hier einfügst oder teilst, verlässt das Telefon nie, und sobald du dich bei deiner eigenen Nextcloud anmeldest, nur dorthin, um deine Rezepte mit ihr abzugleichen. Das App-Passwort der Nextcloud bleibt auf dem Telefon, versiegelt mit einem Schlüssel, der es nicht verlassen kann; du kannst es auf dem Server widerrufen. Die App macht keine Sicherungen; eine Rezeptdatei, die du in den Einstellungen speicherst, geht nur dorthin, wo du sie haben willst. Ein Timer, den du beim Kochen verlangst, wird an die Uhr-App des Telefons übergeben, mit seiner Dauer, dem Namen des Rezepts und der Nummer des Schritts. Wenn Home installiert ist, fragt die App es, ob der Dunkelmodus an ist, und sonst nichts. „füttere die Lamas“ öffnet eine Spendenseite (square.link) in deinem Browser, nur wenn du darauf drückst. Die App sendet nichts dorthin; wenn du spendest, wickelt Square die Zahlung auf dieser Seite ab, nicht diese App.</string>
     <string name="about_terms_head">Bedingungen</string>
-    <string name="about_terms">Diese App ist freie Software unter der GNU General Public License, ausschließlich Version 3. Sie kommt ohne Gewährleistung: Nutze sie auf eigenes Risiko. Eine Rezeptseite wird nur für den eigenen Gebrauch gespeichert; das Rezept bleibt dem, der es geschrieben hat. Eine Spende über „füttere die Lamas“ ist freiwillig und schaltet nichts frei: Die App ist mit oder ohne Spende dieselbe.</string>
+    <string name="about_terms">Diese App ist freie Software unter der GNU General Public License, ausschließlich Version 3. Sie kommt ohne Gewährleistung: Nutze sie auf eigenes Risiko. Eine Rezeptseite wird nur für den eigenen Gebrauch gespeichert; das Rezept bleibt dem, der es geschrieben hat. Prüfe Mengen und Allergene selbst, bevor du kochst: Ein Rezept kann Fehler enthalten oder falsch gelesen worden sein, und umgerechnete Mengen sind nur berechnet und gerundet. Eine Spende über „füttere die Lamas“ ist freiwillig und schaltet nichts frei: Die App ist mit oder ohne Spende dieselbe.</string>
     <string name="about_no_browser_address">Es ist kein Browser installiert. Die Adresse ist %1$s.</string>
     <string name="about_licence">GNU General Public License v3</string>
     <string name="about_icons">Symbole von Material Symbols, Apache 2.0</string>

@@ -23,6 +23,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -61,6 +62,8 @@ fun CookScreen(store: Store, id: String, onBack: () -> Unit) {
     val steps = recipe.steps
     var at by rememberSaveable(id) { mutableIntStateOf(0) }
     at = at.coerceIn(0, steps.lastIndex)
+    // The timer buttons pressed here, as "step:seconds", so each can say it was sent.
+    var sent by rememberSaveable(id) { mutableStateOf(listOf<String>()) }
     val step = steps[at]
     val found = remember(step.text) { Durations.inText(step.text).take(3) }
 
@@ -134,8 +137,11 @@ fun CookScreen(store: Store, id: String, onBack: () -> Unit) {
                             Column(Modifier.padding(top = 16.dp)) {
                                 found.forEach { f ->
                                     val length = Words.length(context, f.seconds)
-                                    WideButton(stringResource(R.string.start_timer, length)) {
-                                        Elsewhere.timer(context, f.seconds, context.getString(R.string.timer_label, recipe.name, at + 1))
+                                    val key = "$at:${f.seconds}"
+                                    // Said on the button itself, which keeps its size: nothing below it moves.
+                                    WideButton(stringResource(if (key in sent) R.string.timer_sent else R.string.start_timer, length)) {
+                                        val label = context.getString(R.string.timer_label, recipe.name, at + 1)
+                                        if (Elsewhere.timer(context, f.seconds, label) && key !in sent) sent = sent + key
                                     }
                                 }
                             }

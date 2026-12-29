@@ -51,13 +51,16 @@ object Elsewhere {
      * A timer started in the clock app, as Android asks any clock for one. Clock (tokei) answers
      * this; so does Android's own. [label] names it on the clock's list.
      */
-    fun timer(context: Context, seconds: Int, label: String) {
+    fun timer(context: Context, seconds: Int, label: String): Boolean {
         val intent = Intent(AlarmClock.ACTION_SET_TIMER)
             .putExtra(AlarmClock.EXTRA_LENGTH, seconds)
             .putExtra(AlarmClock.EXTRA_MESSAGE, label)
             // Cooking goes on here; the clock starts it and says so without opening.
             .putExtra(AlarmClock.EXTRA_SKIP_UI, true)
-        if (!open(context, intent)) say(context, R.string.no_clock)
+        // The clock gives no answer back: true says only that one took the request.
+        val sent = open(context, intent)
+        if (!sent) say(context, R.string.no_clock)
+        return sent
     }
 
     /**

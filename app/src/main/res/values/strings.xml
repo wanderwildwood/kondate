@@ -107,7 +107,7 @@
     <string name="field_name">Name</string>
     <string name="field_name_needed">A recipe needs a name.</string>
     <string name="field_yield">Serves</string>
-    <string name="field_yield_hint">4, or 12 rolls</string>
+    <string name="field_yield_hint">Such as 4, or 12 rolls</string>
     <string name="field_prep">Prep, in minutes</string>
     <string name="field_cook">Cook, in minutes</string>
     <string name="field_ingredients">Ingredients</string>
@@ -136,6 +136,8 @@
     <!-- %1$s is a time, as "10 min" -->
     <string name="start_timer">Timer for %1$s</string>
     <!-- The timer's name in the clock app. %1$s is the recipe, %2$d the step -->
+    <!-- The timer button once pressed. %1$s is a time, as "10 min" -->
+    <string name="timer_sent">%1$s timer sent to Clock</string>
     <string name="timer_label">%1$s, step %2$d</string>
     <string name="no_clock">No clock app on this phone starts timers.</string>
 
@@ -214,9 +216,9 @@
     <string name="about_title">Recipes %1$s</string>
     <string name="about_what">Recipes kept on this phone. It goes online to read a recipe page you send it, keeping the words and not the pictures, and to sync with your own Nextcloud if you sign in to one.</string>
     <string name="about_privacy_head">Privacy</string>
-    <string name="about_privacy">Your recipes stay on this phone. The app collects nothing about you and has no ads or analytics. It goes online only to read a recipe page whose address you sent it (one page, no pictures or scripts, only over https, saying plainly that it is this app) and, once you sign in to your own Nextcloud, to sync your recipes with it. Recipe text you paste or share here never leaves the phone. The Nextcloud app password is kept on the phone, sealed with a key that cannot leave it; you can revoke it from the server. The app makes no backups; a recipe file you save from Settings goes only where you choose. If Home is installed, the app asks it whether dark mode is on, and nothing else. \"Feed the llamas\" in About opens a donation page (square.link) in your browser, only when you press it. The app sends nothing there; if you give, the payment is handled on that page by Square, not by this app.</string>
+    <string name="about_privacy">Your recipes stay on this phone. The app collects nothing about you and has no ads or analytics. It goes online only to read a recipe page whose address you sent it (one page, no pictures or scripts, only over https, saying plainly that it is this app) and, once you sign in to your own Nextcloud, to sync your recipes with it. Recipe text you paste or share here never leaves the phone. The Nextcloud app password is kept on the phone, sealed with a key that cannot leave it; you can revoke it from the server. The app makes no backups; a recipe file you save from Settings goes only where you choose. A timer you ask for while cooking is handed to the phone\'s Clock app, with its length, the recipe\'s name and the step number. If Home is installed, the app asks it whether dark mode is on, and nothing else. \"Feed the llamas\" in About opens a donation page (square.link) in your browser, only when you press it. The app sends nothing there; if you give, the payment is handled on that page by Square, not by this app.</string>
     <string name="about_terms_head">Terms</string>
-    <string name="about_terms">This app is free software under the GNU General Public License, version 3 only. It comes with no warranty: use it at your own risk. A recipe page is saved for your own use only; the recipe stays its writer\'s. A donation through \"Feed the llamas\" is voluntary and unlocks nothing: the app is the same with or without one.</string>
+    <string name="about_terms">This app is free software under the GNU General Public License, version 3 only. It comes with no warranty: use it at your own risk. A recipe page is saved for your own use only; the recipe stays its writer\'s. Check amounts and allergens yourself before you cook: a recipe may be wrong or may not have been read correctly, and scaled amounts are worked out by arithmetic and rounded. A donation through \"Feed the llamas\" is voluntary and unlocks nothing: the app is the same with or without one.</string>
     <string name="about_no_browser_address">No browser is installed. The address is %1$s.</string>
     <string name="about_licence">GNU General Public License v3</string>
     <string name="about_icons">Icons from Material Symbols, Apache 2.0</string>
