@@ -28,6 +28,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -44,8 +51,6 @@ import com.wanderwildwood.kondate.data.recipesDocument
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.contentDescription
 
 /** The scales offered for a recipe that does not say how many it serves. */
 private val FACTORS = listOf(0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0)
@@ -258,10 +263,10 @@ private fun Scaler(label: String, onLess: () -> Unit, onMore: () -> Unit) {
 @Composable
 private fun Ingredient(text: String, ticked: Boolean, onTick: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onTick).padding(vertical = 2.dp),
+        modifier = Modifier.fillMaxWidth().semantics { role = Role.Checkbox; toggleableState = ToggleableState(ticked) }.clickable(onClick = onTick).padding(vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        CheckboxMMD(checked = ticked, onCheckedChange = { onTick() })
+        CheckboxMMD(checked = ticked, onCheckedChange = { onTick() }, modifier = Modifier.clearAndSetSemantics {})
         Spacer(Modifier.width(6.dp))
         TextMMD(text = text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
     }
