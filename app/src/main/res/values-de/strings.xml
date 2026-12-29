@@ -245,6 +245,10 @@
     <string name="privacy_contact">Schreib an email@wanderthe.dev, zu deinen Daten oder zu allem anderen.</string>
     <string name="privacy_rights_title">Deine Rechte</string>
     <string name="privacy_rights">Nach der DSGVO kannst du verlangen, die über dich gespeicherten Daten zu sehen, sie berichtigen oder löschen zu lassen, ihre Nutzung einzuschränken oder ihr zu widersprechen, eine Kopie mitzunehmen, eine Einwilligung zu widerrufen und dich bei einer Datenschutzbehörde zu beschweren. Da die App alles, was sie speichert, nur auf deinem Telefon hält, kannst du das meiste selbst tun: ein Rezept in der App löschen, in den Einstellungen alle Rezepte in eine Datei sichern, dich von der Nextcloud abmelden, die Daten der App in den Android-Einstellungen löschen oder die App deinstallieren. Was die Rezeptseiten erhalten, die du lesen lässt, regeln deren eigene Datenschutzerklärungen. Ein eigener Server gehört dir: was er speichert, bestimmst du.</string>
+    <string name="privacy_basis_title">Rechtsgrundlage und Speicherdauer</string>
+    <string name="privacy_basis">Die App gibt keine personenbezogenen Daten an den Entwickler weiter, daher braucht der Entwickler dafür keine Rechtsgrundlage nach der DSGVO. Was die App auf diesem Telefon tut, tut sie für dich und zu deinem eigenen Gebrauch. Wenn sie einen Dienst oder einen Server anspricht, dann um eine Funktion bereitzustellen, die du nutzt (Art. 6 Abs. 1 lit. b DSGVO).</string>
+    <string name="privacy_kept">Was die App auf diesem Telefon speichert, bleibt, bis du es löschst, die Daten der App in den Android-Einstellungen löschst oder die App deinstallierst. Was außerhalb der App gespeichert, geteilt oder synchronisiert wurde, bleibt dort, bis es dort entfernt wird. Wie lange ein Dienst oder ein Server eine Anfrage speichert, bestimmt, wer ihn betreibt.</string>
+    <string name="legal_updated">Zuletzt aktualisiert am 29. Dezember 2026.</string>
     <string name="settings_dark">Dunkelmodus</string>
     <string name="page_arrow_previous">Vorherige Seite</string>
     <string name="page_arrow_next">Nächste Seite</string>
