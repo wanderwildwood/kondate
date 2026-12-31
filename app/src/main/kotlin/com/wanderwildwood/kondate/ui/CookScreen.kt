@@ -43,8 +43,8 @@ import com.wanderwildwood.kondate.data.Store
 /**
  * The method one step to a screen, in large type, for a phone propped up by the stove. A swipe
  * sideways, or a press near either edge, goes to the next step or back one; the buttons at the
- * foot do the same, and so does a hand waved over the top of the phone, if Settings says so. Where a step names a length of time, a button starts a timer for it in the
- * clock app.
+ * foot do the same, and so does a hand waved over the top of the phone, if Settings says so.
+ * Where a step names a length of time, a button starts a timer for it in the clock app.
  *
  * The screen stays on while this is open, and only then: a cook with floury hands should not
  * have to wake the phone between steps, and nobody else needs the screen held on.

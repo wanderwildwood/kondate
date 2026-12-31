@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated 29 December 2026.
+Last updated 31 December 2026.
 
 Recipes collects nothing about you and sends nothing anywhere of its own accord.
 
@@ -28,7 +28,7 @@ same, so the app is not able to send plain http at all. Before you sign in, and 
 
 It keeps, in its own private storage on the phone: your recipes, one small file each, which
 ingredients you have ticked in each (never synced), whether the letters and page dots are shown
-beside the list, whether dark mode is on, and, while you are signed in, the Nextcloud address, your login name, the app
+beside the list, whether dark mode is on, whether a wave goes to the next step, and, while you are signed in, the Nextcloud address, your login name, the app
 password (sealed with a key held in the phone's keystore, not kept as plain text), and a note of what was last synced. None of it is backed up by the app, and uninstalling it removes all of it. Settings can
 save every recipe to a file you choose, with the ingredients ticked in each, and bring recipes in
 from one.
@@ -38,6 +38,10 @@ so the two follow one switch. If Home is signed in to a
 Nextcloud and you choose "Use the phone's Nextcloud account", Recipes also asks Home for that
 account, after checking that the app answering really is Home, by its signing certificate. It keeps only that choice; the password stays Home's, is asked for when it is needed, and is let go when Home signs out.
 It sends Home nothing.
+
+If you turn on "Wave for the next step" in Settings, cook mode reads the phone's proximity sensor,
+which tells only whether something is close to the top of the phone. It is read only while cook
+mode is open in front of you, and nothing it says is kept or sent. It is off until you turn it on.
 
 It hands something to another app only when you press for it: a shopping list to Memo (or, with
 no Memo on the phone, to the app you pick), a timer to the clock app (its length, the recipe's name and the step number), a recipe as text or a file

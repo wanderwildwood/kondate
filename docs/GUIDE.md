@@ -47,7 +47,8 @@ on any device with Android 11 or later, Supernote's tablets among them.
   either edge for the next step or the one before. The screen stays on while cook mode is open,
   and only then. Where a step names a time ("simmer for 25–30 minutes"), a button starts a timer
   for it in the clock app — [Clock](https://github.com/wanderwildwood/tokei) answers it, as does
-  Android's own — and cooking carries on here.
+  Android's own — and cooking carries on here. With **Wave for the next step** on in Settings
+  (off until you turn it on), a hand passed over the top of the phone goes on one step too.
 - **Dark mode**, a switch in Settings; the app also follows the phone's own dark setting. On KompaktOS
   there is no switch: the phone's setting decides.
 - **Search** over names and ingredients: "lemon" finds every recipe with a lemon in it.
@@ -132,6 +133,9 @@ ticked, and, when you are signed in, the Nextcloud address, login name and the a
 gave this phone. With the phone's Nextcloud account in use, the app keeps only that choice, and
 asks Home for the account when it is needed. There are no accounts of the app's own, no analytics and no ads. The app does not back itself up;
 uninstalling it removes everything, so save your recipes to a file first if you want them.
+
+With Wave for the next step on, cook mode reads the sensor at the top of the phone that tells whether
+something is close to it. It is read only while cook mode is open, and nothing it says is kept or sent.
 
 A timer goes to the clock app and a shopping list to Memo only when you press for one. The
 About dialog's last line opens a web address in your browser, and only when you press it.
