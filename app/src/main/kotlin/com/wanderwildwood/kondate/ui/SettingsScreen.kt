@@ -12,6 +12,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -73,6 +75,13 @@ fun SettingsScreen(store: Store, onBack: () -> Unit, onAbout: () -> Unit, onOpen
             if (DarkMode.ownSwitch(context)) item(key = "dark") {
                 SwitchRow(stringResource(R.string.settings_dark), DarkMode.on) {
                     DarkMode.set(context, it)
+                }
+            }
+            if (HandWave.possible(context)) item(key = "wave") {
+                var wave by remember { mutableStateOf(HandWave.on(context)) }
+                SwitchRow(stringResource(R.string.settings_wave), wave, stringResource(R.string.settings_wave_note)) {
+                    wave = it
+                    HandWave.set(context, it)
                 }
             }
             item(key = "nextcloud") {

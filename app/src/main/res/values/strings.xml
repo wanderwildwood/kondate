@@ -256,6 +256,8 @@
     <string name="legal_updated">Last updated 29 December 2026.</string>
     <!-- /shared-about -->
     <string name="settings_dark">Dark mode</string>
+    <string name="settings_wave">Wave for the next step</string>
+    <string name="settings_wave_note">In cook mode, pass a hand over the top of the phone to go on. Good for messy hands.</string>
     <string name="page_arrow_previous">Previous page</string>
     <string name="page_arrow_next">Next page</string>
     <string name="selection_more">More</string>
